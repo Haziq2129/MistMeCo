@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - MistMe Co.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">MistMe Co.</a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link active">Shop</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="testimonials.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="account-btn" aria-label="Account">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn cart-btn" id="cart-btn" aria-label="Shopping cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Section -->
+    <section id="shop" class="section shop-section">
+        <div class="container">
+            <h2 class="section-title">All Products</h2>
+            
+            <div class="shop-layout">
+                <aside class="filters-sidebar">
+                    <div class="glass-card">
+                        <h3 class="filter-title">Filters</h3>
+                        
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="women">
+                                <span>Women Perfume</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="men">
+                                <span>Men Perfume</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="body-mist">
+                                <span>Body Mist</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="car-freshener">
+                                <span>Car Freshener</span>
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="price" value="0-25">
+                                <span>RM0 - RM25</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="price" value="25-50">
+                                <span>RM25 - RM50</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="price" value="50-100">
+                                <span>RM50 - RM100</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="price" value="100+">
+                                <span>RM100+</span>
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Scent Type</h4>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="scent" value="floral">
+                                <span>Floral</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="scent" value="woody">
+                                <span>Woody</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="scent" value="fresh">
+                                <span>Fresh</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="scent" value="oriental">
+                                <span>Oriental</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="scent" value="citrus">
+                                <span>Citrus</span>
+                            </label>
+                        </div>
+
+                        <button class="btn btn-secondary btn-full" id="clear-filters">Clear Filters</button>
+                    </div>
+                </aside>
+
+                <div class="products-content">
+                    <div class="shop-header">
+                        <p class="results-count"><span id="product-count">0</span> products found</p>
+                        <select class="sort-select" id="sort-select">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name: A-Z</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="shop-products">
+                        <!-- Products will be dynamically loaded -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-logo">MistMe Co.</h3>
+                    <p>Elegant fragrances for every moment of your life.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/mistme_co?igsh=dzBrMXd6NnR6cDkz" target="_blank" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="https://x.com/mistme_co" target="_blank" class="social-link" aria-label="X">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4l11.733 16h4.267l-11.733-16z"></path>
+                                <path d="M4 20l6.768-6.768m2.46-2.46L20 4"></path>
+                            </svg>
+                        </a>
+                        <a href="https://wasap.my/60163298353/HiMistMeCo" target="_blank" class="social-link" aria-label="WhatsApp">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="account-link">My Account</a></li>
+                        <li><a href="#" class="cart-link">Shopping Cart</a></li>
+                        <li><a href="#" class="privacy-link">Privacy Policy</a></li>
+                        <li><a href="#" class="terms-link">Terms & Conditions</a></li>
+                        <li><a href="#" class="shipping-link">Shipping & Returns</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for exclusive offers and updates</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 MistMe Co. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Include Modals -->
+    <div id="modals-container"></div>
+
+    <!-- MODALS - All embedded in the page -->
+    
+    <!-- Search Modal -->
+    <div class="modal" id="search-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content account-modal-content">
+            <button class="modal-close" aria-label="Close">×</button>
+            <h2>Search Products</h2>
+            <form class="auth-form">
+                <div class="form-group">
+                    <label for="search-input">Search for perfumes, body mists, or car fresheners</label>
+                    <input type="text" id="search-input" placeholder="Type to search..." autocomplete="off">
+                </div>
+                <div id="search-results" class="search-results"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content cart-modal-content">
+            <button class="modal-close" aria-label="Close">×</button>
+            <h2>Shopping Cart</h2>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">RM0</span>
+                </div>
+                <button class="btn btn-primary btn-full" id="checkout-btn">Proceed to Checkout</button>
+                <button class="btn btn-secondary btn-full" id="continue-shopping">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="modal" id="account-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content account-modal-content">
+            <button class="modal-close" aria-label="Close">×</button>
+            <div class="account-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            
+            <div class="tab-content active" id="login-tab">
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="register-tab">
+                <form class="auth-form" id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content product-modal-content">
+            <button class="modal-close" aria-label="Close">×</button>
+            <div class="product-detail-layout">
+                <div class="product-images">
+                    <div class="main-product-image"></div>
+                    <div class="product-thumbnails">
+                        <div class="thumbnail active"></div>
+                        <div class="thumbnail"></div>
+                        <div class="thumbnail"></div>
+                    </div>
+                </div>
+                <div class="product-info-detail">
+                    <h2 id="modal-product-name">Product Name</h2>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-count">(125 reviews)</span>
+                    </div>
+                    <p class="product-price-detail" id="modal-product-price">RM49</p>
+                    
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p id="modal-product-description">Product description goes here...</p>
+                    </div>
+                    
+                    <div class="product-details">
+                        <h3>Scent Notes</h3>
+                        <p id="modal-scent-notes">Top: Bergamot, Lemon<br>Heart: Rose, Jasmine<br>Base: Vanilla, Musk</p>
+                    </div>
+                    
+                    <div class="product-size">
+                        <h3>Size</h3>
+                        <div class="size-options">
+                            <button class="size-option active">30ml</button>
+                            <button class="size-option">50ml</button>
+                            <button class="size-option">100ml</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="qty-minus">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button class="qty-btn" id="qty-plus">+</button>
+                        </div>
+                        <button class="btn btn-primary btn-large" id="add-to-cart-modal">Add to Cart</button>
+                    </div>
+                    
+                    <div class="related-products-section">
+                        <h3>You May Also Like</h3>
+                        <div class="related-products-grid" id="related-products"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal" id="privacy-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content policy-modal-content">
+            <button class="modal-close" aria-label="Close">×</button>
+            <h2>Privacy Policy</h2>
+            <div class="policy-content">
+                <p>Last updated: January 2026</p>
+                <h3>Information We Collect</h3>
+                <p>We collect information that you provide directly to us, including name, email address, and payment information.</p>
+                <h3>How We Use Your Information</h3>
+                <p>We use the information we collect to process your orders, communicate with you, and improve our services.</p>
+                <h3>Data Security</h3>
+                <p>We implement appropriate security measures to protect your personal information.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="modal" id="terms-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content policy-modal-content">
+            <button class="modal-close" aria-label="Close">×</button>
+            <h2>Terms & Conditions</h2>
+            <div class="policy-content">
+                <p>Last updated: January 2026</p>
+                <h3>Agreement to Terms</h3>
+                <p>By accessing our website, you agree to be bound by these terms and conditions.</p>
+                <h3>Use License</h3>
+                <p>Permission is granted to temporarily view the materials on MistMe Co.'s website for personal, non-commercial use only.</p>
+                <h3>Product Information</h3>
+                <p>We strive to provide accurate product information, but we do not warrant that descriptions or other content is error-free.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shipping & Returns Modal -->
+    <div class="modal" id="shipping-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content policy-modal-content">
+            <button class="modal-close" aria-label="Close">×</button>
+            <h2>Shipping & Returns</h2>
+            <div class="policy-content">
+                <h3>Shipping</h3>
+                <p>We offer standard shipping (5-7 business days) and express shipping (2-3 business days).</p>
+                <p>Free shipping on orders over RM50.</p>
+                <h3>Returns</h3>
+                <p>We accept returns within 30 days of purchase. Items must be unopened and in original packaging.</p>
+                <h3>Refunds</h3>
+                <p>Refunds will be processed within 5-10 business days after we receive your return.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

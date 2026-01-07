@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - MistMe Co.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">MistMe Co.</a>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="shop.html" class="nav-link">Shop</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="blog.html" class="nav-link">Blog</a></li>
+                <li><a href="testimonials.html" class="nav-link">Reviews</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="account-btn" aria-label="Account">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn cart-btn" id="cart-btn" aria-label="Shopping cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section section">
+        <div class="container">
+            <div class="checkout-header">
+                <h1 class="checkout-title">Order Confirmation</h1>
+                <p class="checkout-subtitle">Review your order before confirming</p>
+            </div>
+
+            <div class="checkout-layout">
+                <!-- Left Column: Order Summary -->
+                <div class="checkout-left">
+                    <!-- Order Items -->
+                    <div class="glass-card order-items-card">
+                        <h2 class="card-title">Order Summary</h2>
+                        <div class="order-items" id="order-items">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Delivery Address Form -->
+                    <div class="glass-card delivery-card">
+                        <h2 class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Delivery Information
+                        </h2>
+                        <form class="delivery-form" id="delivery-form">
+                            <div class="form-group">
+                                <label for="customer-name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="customer-name" name="customer-name" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="customer-phone" name="customer-phone" placeholder="+60 12-345 6789" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-address">Delivery Address <span class="required">*</span></label>
+                                <textarea id="customer-address" name="customer-address" rows="3" placeholder="Street address, building, floor" required></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customer-city">City <span class="required">*</span></label>
+                                    <input type="text" id="customer-city" name="customer-city" placeholder="City" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="customer-postcode">Postcode <span class="required">*</span></label>
+                                    <input type="text" id="customer-postcode" name="customer-postcode" placeholder="Postcode" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-state">State <span class="required">*</span></label>
+                                <select id="customer-state" name="customer-state" required>
+                                    <option value="">Select State</option>
+                                    <option value="Johor">Johor</option>
+                                    <option value="Kedah">Kedah</option>
+                                    <option value="Kelantan">Kelantan</option>
+                                    <option value="Kuala Lumpur">Kuala Lumpur</option>
+                                    <option value="Labuan">Labuan</option>
+                                    <option value="Melaka">Melaka</option>
+                                    <option value="Negeri Sembilan">Negeri Sembilan</option>
+                                    <option value="Pahang">Pahang</option>
+                                    <option value="Penang">Penang</option>
+                                    <option value="Perak">Perak</option>
+                                    <option value="Perlis">Perlis</option>
+                                    <option value="Putrajaya">Putrajaya</option>
+                                    <option value="Sabah">Sabah</option>
+                                    <option value="Sarawak">Sarawak</option>
+                                    <option value="Selangor">Selangor</option>
+                                    <option value="Terengganu">Terengganu</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-notes">Order Notes (Optional)</label>
+                                <textarea id="customer-notes" name="customer-notes" rows="2" placeholder="Any special instructions for delivery"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Payment -->
+                <div class="checkout-right">
+                    <!-- Shipping Method -->
+                    <div class="glass-card shipping-card">
+                        <h2 class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
+                            Shipping Method
+                        </h2>
+                        <div class="shipping-methods">
+                            <label class="shipping-option">
+                                <input type="radio" name="shipping" value="standard" checked>
+                                <div class="shipping-option-content">
+                                    <div class="shipping-info">
+                                        <span class="shipping-name">Standard Shipping</span>
+                                        <span class="shipping-time">5-7 Business Days</span>
+                                    </div>
+                                    <span class="shipping-price">RM7.00</span>
+                                    <span class="radio-check"></span>
+                                </div>
+                            </label>
+
+                            <label class="shipping-option">
+                                <input type="radio" name="shipping" value="express">
+                                <div class="shipping-option-content">
+                                    <div class="shipping-info">
+                                        <span class="shipping-name">Express Shipping</span>
+                                        <span class="shipping-time">2-3 Business Days</span>
+                                    </div>
+                                    <span class="shipping-price">RM15.00</span>
+                                    <span class="radio-check"></span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="shipping-note" id="free-shipping-note" style="display: none;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>You qualify for FREE shipping! (Orders over RM50)</span>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="glass-card payment-card">
+                        <h2 class="card-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                <line x1="1" y1="10" x2="23" y2="10"></line>
+                            </svg>
+                            Payment Method
+                        </h2>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="online-banking" checked>
+                                <div class="payment-option-content">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                    </svg>
+                                    <div class="payment-text">
+                                        <span class="payment-name">Online Banking</span>
+                                        <span class="payment-desc">FPX / Bank Transfer</span>
+                                    </div>
+                                    <span class="radio-check"></span>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="e-wallet">
+                                <div class="payment-option-content">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+                                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+                                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+                                    </svg>
+                                    <div class="payment-text">
+                                        <span class="payment-name">E-Wallets</span>
+                                        <span class="payment-desc">Touch 'n Go / GrabPay</span>
+                                    </div>
+                                    <span class="radio-check"></span>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="card">
+                                <div class="payment-option-content">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                                    </svg>
+                                    <div class="payment-text">
+                                        <span class="payment-name">Credit / Debit Card</span>
+                                        <span class="payment-desc">Visa / Mastercard</span>
+                                    </div>
+                                    <span class="radio-check"></span>
+                                </div>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod">
+                                <div class="payment-option-content">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                    </svg>
+                                    <div class="payment-text">
+                                        <span class="payment-name">Cash on Delivery</span>
+                                        <span class="payment-desc">Pay when you receive</span>
+                                    </div>
+                                    <span class="radio-check"></span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Price Summary -->
+                    <div class="glass-card summary-card">
+                        <h2 class="card-title">Payment Summary</h2>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="summary-subtotal">RM0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Delivery Fee</span>
+                                <span class="delivery-fee">RM7.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row summary-total">
+                                <span>Total Payment</span>
+                                <span id="summary-total">RM7.00</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-full confirm-order-btn" id="confirm-order-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Confirm Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="success-modal">
+        <div class="success-modal-overlay"></div>
+        <div class="success-modal-content">
+            <div class="success-animation">
+                <div class="success-checkmark">
+                    <svg class="checkmark-svg" width="80" height="80" viewBox="0 0 80 80">
+                        <circle class="checkmark-circle" cx="40" cy="40" r="38" fill="none" stroke="#c0a891" stroke-width="3"/>
+                        <path class="checkmark-check" fill="none" stroke="#c0a891" stroke-width="4" d="M20 40 L35 55 L60 25"/>
+                    </svg>
+                </div>
+            </div>
+            <h2 class="success-title">Order Confirmed!</h2>
+            <p class="success-message" id="success-personalized-message">
+                Thank you for ordering our products, <strong id="customer-name-display">Valued Customer</strong>!<br><br>
+                We will contact you at <strong id="customer-phone-display">your phone number</strong> if there are any issues with your order.
+            </p>
+            <div class="success-details">
+                <p class="success-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    Order Number: <strong id="order-number">MB2026001</strong>
+                </p>
+                <p class="success-info">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    Estimated Delivery: <strong>5-7 Business Days</strong>
+                </p>
+            </div>
+            <p class="success-note">Your order details have been recorded. We'll process your order shortly.</p>
+            <div class="success-footer">
+                <p class="success-brand">— MistMe Co. —</p>
+                <p class="success-tagline">Thank you for choosing us</p>
+            </div>
+            <button class="btn btn-primary btn-large success-btn" id="continue-shopping-btn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="footer-title">MistMe Co.</h3>
+                    <p class="footer-text">Discover your signature scent with our elegant collection of perfumes and fragrances.</p>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Customer Service</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#shipping">Shipping Info</a></li>
+                        <li><a href="index.html#privacy">Privacy Policy</a></li>
+                        <li><a href="index.html#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MistMe Co. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="checkout.js"></script>
+</body>
+</html>
